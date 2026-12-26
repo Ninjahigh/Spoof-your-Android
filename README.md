@@ -57,7 +57,10 @@ Then copy `libs/arm64-v8a/libpersonaz.so` to `zygisk/arm64-v8a.so` and `libs/arm
 
 ## Compatibility & WebUI
 
-- **KernelSU / APatch**: Open the module's **WebUI** button directly inside the manager app. Uses the native `ksu.exec` bridge.
+- **KernelSU / APatch**: Open the module's **WebUI** button directly inside the manager app. Uses the native `ksu.exec` bridge.<img width="1080" height="2400" alt="8244" src="https://github.com/user-attachments/assets/4fdf30af-2f63-46e6-9320-f5e94723da00" />
+<img width="1080" height="2400" alt="8245" src="https://github.com/user-attachments/assets/ac17e873-4627-4516-96c0-3cb6f2afbc09" />
+<img width="1080" height="2400" alt="8246" src="https://github.com/user-attachments/assets/2e792ee1-1ce7-4cd4-8195-ea1e3b11d7a4" />
+
 - **Magisk**: Requires a WebUI companion app (such as KsuWebUIStandalone) or edit `/data/adb/personaz/config.json` directly. Opening `webroot/index.html` without the `ksu.exec` bridge displays a clear fallback notice.
 - **Persistent Config**: Stored at `/data/adb/personaz/config.json` so your profiles and per-app rules survive module upgrades.
 
