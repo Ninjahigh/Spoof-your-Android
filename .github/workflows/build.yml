@@ -1,1 +1,45 @@
+name: Build PersonaZ Zygisk Module
 
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Android NDK r27c & Ninja
+        uses: nttld/setup-ndk@v1
+        id: setup-ndk
+        with:
+          ndk-version: r27c
+          link-to-sdk: false
+
+      - name: Install Ninja & zip
+        run: sudo apt-get update && sudo apt-get install -y ninja-build zip
+
+      - name: Compile arm64-v8a & armeabi-v7a and package ZIP
+        env:
+          ANDROID_NDK_HOME: ${{ steps.setup-ndk.outputs.ndk-path }}
+        run: |
+          chmod +x build.sh
+          ./build.sh
+
+      - name: Verify ELF binaries in ZIP
+        run: |
+          unzip -l dist/*.zip
+          file build/module_pkg/zygisk/arm64-v8a.so
+          file build/module_pkg/zygisk/armeabi-v7a.so
+
+      - name: Upload flashable module artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PersonaZ-flashable-module
+          path: dist/*.zip
