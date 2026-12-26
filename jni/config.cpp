@@ -294,6 +294,7 @@ ResolvedSpoof resolve_app_spoof(const ModuleConfig &cfg, const std::string &pack
     res.spoof_build = rule.spoof_build;
     res.spoof_props = rule.spoof_props;
 
+
     // Populate Java android.os.Build / Build.VERSION overrides.
     if (rule.spoof_build) {
         set_if_non_empty(res.build_fields, "BRAND", p.brand);
