@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "module_id": "personaz",
+  "settings": {
+    "logging_enabled": true,
+    "log_max_bytes": 524288,
+    "safe_mode": false,
+    "allow_global_resetprop": false,
+    "protect_sensitive_packages": true
+  },
+  "profiles": [
+    {
+      "id": "flagship_gaming",
+      "label": "Flagship Gaming (ROG Phone 9 Pro)",
+      "brand": "asus",
+      "manufacturer": "asus",
+      "model": "ASUS_AI2501",
+      "device": "AI2501",
+      "product": "WW_AI2501",
+      "hardware": "qcom",
+      "board": "sun",
+      "fingerprint": "asus/WW_AI2501/AI2501:15/AQ3A.240812.002/35.1810.1810.172:user/release-keys",
+      "security_patch": "2025-01-05",
+      "soc_model": "SM8750",
+      "soc_manufacturer": "QTI",
+      "notes": "Whitelists high-FPS graphics toggles in select game clients; does not add GPU headroom."
+    },
+    {
+      "id": "pixel_reference",
+      "label": "Pixel Reference (Pixel 9 Pro)",
+      "brand": "google",
+      "manufacturer": "Google",
+      "model": "Pixel 9 Pro",
+      "device": "caiman",
+      "product": "caiman",
+      "hardware": "caiman",
+      "board": "caiman",
+      "fingerprint": "google/caiman/caiman:15/AP4A.250105.002/12701944:user/release-keys",
+      "security_patch": "2025-01-05",
+      "soc_model": "Tensor G4",
+      "soc_manufacturer": "Google",
+      "notes": "Clean AOSP-aligned reference identity for testing Pixel-gated app UI features."
+    },
+    {
+      "id": "midrange_baseline",
+      "label": "Mid-Range Baseline (Galaxy A55 5G)",
+      "brand": "samsung",
+      "manufacturer": "samsung",
+      "model": "SM-A556B",
+      "device": "a55x",
+      "product": "a55xnsxx",
+      "hardware": "s5e8845",
+      "board": "s5e8845",
+      "fingerprint": "samsung/a55xnsxx/a55x:14/UP1A.231005.007/A556BXXU6AYB2:user/release-keys",
+      "security_patch": "2025-02-01",
+      "soc_model": "Exynos 1480",
+      "soc_manufacturer": "Samsung",
+      "notes": "Useful QA baseline to verify graceful degradation on mid-tier hardware profiles."
+    },
+    {
+      "id": "stock_passthrough",
+      "label": "Disabled / Stock Passthrough",
+      "brand": "",
+      "manufacturer": "",
+      "model": "",
+      "device": "",
+      "product": "",
+      "hardware": "",
+      "board": "",
+      "fingerprint": "",
+      "security_patch": "",
+      "soc_model": "",
+      "soc_manufacturer": "",
+      "notes": "Leaves all Build fields and system properties identical to the real device."
+    }
+  ],
+  "apps": {
+    "com.tencent.ig": {
+      "enabled": false,
+      "profile_id": "flagship_gaming",
+      "spoof_build": true,
+      "spoof_props": true,
+      "custom_overrides": {}
+    },
+    "com.dts.freefireth": {
+      "enabled": false,
+      "profile_id": "flagship_gaming",
+      "spoof_build": true,
+      "spoof_props": true,
+      "custom_overrides": {}
+    },
+    "com.miHoYo.GenshinImpact": {
+      "enabled": true,
+      "profile_id": "flagship_gaming",
+      "spoof_build": true,
+      "spoof_props": true,
+      "custom_overrides": {}
+    },
+    "com.example.deviceinfoqa": {
+      "enabled": true,
+      "profile_id": "pixel_reference",
+      "spoof_build": true,
+      "spoof_props": true,
+      "custom_overrides": {
+        "ro.product.marketname": "Pixel 9 Pro"
+      }
+    },
+    "org.videolan.vlc": {
+      "enabled": false,
+      "profile_id": "midrange_baseline",
+      "spoof_build": true,
+      "spoof_props": false,
+      "custom_overrides": {}
+    }
+  }
+}
