@@ -1,0 +1,7 @@
+id=personaz
+name=PersonaZ (Per-App Device Spoofer)
+version=v1.0.0
+versionCode=10000
+author=PersonaZ Project
+description=Safe per-app Zygisk device-profile spoofing (Build & read-only props) with KernelSU/APatch WebUI. Never touches global resetprop, banking apps, or Play Services.
+updateJson=
