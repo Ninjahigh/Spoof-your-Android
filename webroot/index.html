@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PersonaZ WebUI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-name">PersonaZ</span>
+      <span class="brand-ver">v1.0.0</span>
+    </div>
+    <button id="btn-save" class="btn btn-primary" type="button">Save Config</button>
+  </header>
+
+  <main class="container">
+    <section id="fallback-banner" class="banner banner-info hidden" role="status">
+      <strong>Magisk / Standalone Browser Mode</strong>
+      <p>
+        The KernelSU/APatch <code>ksu.exec</code> bridge was not detected. On Magisk without a WebUI
+        companion (such as KsuWebUIStandalone), edit <code>/data/adb/personaz/config.json</code>
+        directly via root shell or import/export profiles below.
+      </p>
+    </section>
+
+    <section class="banner banner-warn" role="alert">
+      <strong>Anti-Cheat &amp; Hardware Notice</strong>
+      <p>
+        Spoofing device identity can trigger anti-cheat bans in competitive games. Build spoofing
+        only unlocks whitelisted UI toggles (such as high-FPS options)—it does not add GPU, RAM, or
+        thermal headroom. Keep banking apps and Play Services untouched.
+      </p>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="PersonaZ views">
+      <button class="tab active" data-tab="apps" role="tab" aria-selected="true" type="button">Installed Apps</button>
+      <button class="tab" data-tab="profiles" role="tab" aria-selected="false" type="button">Profiles</button>
+      <button class="tab" data-tab="status" role="tab" aria-selected="false" type="button">Status &amp; Logs</button>
+    </nav>
+
+    <section id="tab-apps" class="panel">
+      <div class="toolbar">
+        <input id="app-search" class="input" type="search" placeholder="Search installed package..." autocomplete="off" />
+        <label class="checkbox-inline">
+          <input id="games-only" type="checkbox" />
+          <span>Games only</span>
+        </label>
+        <label class="checkbox-inline">
+          <input id="show-system" type="checkbox" />
+          <span>System apps</span>
+        </label>
+        <button id="btn-reload-apps" class="btn btn-secondary" type="button">Refresh</button>
+      </div>
+      <div id="apps-list" class="list"></div>
+    </section>
+
+    <section id="tab-profiles" class="panel hidden">
+      <div class="toolbar">
+        <button id="btn-new-profile" class="btn btn-primary" type="button">New Profile</button>
+        <button id="btn-export-profiles" class="btn btn-secondary" type="button">Export JSON</button>
+        <label class="btn btn-secondary file-btn">
+          Import JSON
+          <input id="input-import-profiles" type="file" accept=".json,application/json" hidden />
+        </label>
+      </div>
+      <div id="profiles-list" class="list"></div>
+
+      <form id="profile-editor" class="card hidden" novalidate>
+        <h2 id="editor-title">Edit Profile</h2>
+        <div class="grid-2">
+          <label>ID <input name="id" class="input mono" required placeholder="e.g. flagship_phone" /></label>
+          <label>Label <input name="label" class="input" required placeholder="Display name" /></label>
+          <label>Brand <input name="brand" class="input mono" placeholder="google" /></label>
+          <label>Manufacturer <input name="manufacturer" class="input mono" placeholder="Google" /></label>
+          <label>Model <input name="model" class="input mono" placeholder="Pixel 9 Pro" /></label>
+          <label>Device <input name="device" class="input mono" placeholder="caiman" /></label>
+          <label>Product <input name="product" class="input mono" placeholder="caiman" /></label>
+          <label>Hardware <input name="hardware" class="input mono" placeholder="caiman" /></label>
+          <label>Board <input name="board" class="input mono" placeholder="caiman" /></label>
+          <label>Security Patch <input name="security_patch" class="input mono" placeholder="2025-01-05" /></label>
+          <label>SoC Model <input name="soc_model" class="input mono" placeholder="Tensor G4" /></label>
+          <label>SoC Manufacturer <input name="soc_manufacturer" class="input mono" placeholder="Google" /></label>
+        </div>
+        <label class="full-row">Fingerprint <input name="fingerprint" class="input mono" placeholder="google/caiman/caiman:15/..." /></label>
+        <div class="editor-actions">
+          <button type="submit" class="btn btn-primary">Apply Profile</button>
+          <button type="button" id="btn-cancel-profile" class="btn btn-secondary">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="tab-status" class="panel hidden">
+      <div class="metrics">
+        <div class="metric">
+          <span class="metric-label">Zygisk Runtime</span>
+          <strong id="stat-zygisk">Checking...</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Host Device SDK</span>
+          <strong id="stat-sdk" class="mono">-</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Hooked Apps</span>
+          <strong id="stat-count" class="mono">0</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Safe Mode</span>
+          <strong id="stat-safemode">Inactive</strong>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Apply Changes Immediately</h3>
+        <p class="muted">Zygisk applies rules at app launch. Force-stop a target package to reload it with the latest config.</p>
+        <div class="toolbar">
+          <select id="force-stop-pkg" class="input mono"></select>
+          <button id="btn-force-stop" class="btn btn-primary" type="button">Force Stop Target App</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row-between">
+          <h3>Safe-Mode Disable Flag</h3>
+          <button id="btn-toggle-safemode" class="btn btn-secondary" type="button">Toggle Safe Mode</button>
+        </div>
+        <p class="muted">Creates <code>/data/adb/personaz/disable</code> to bypass all hooks cleanly without uninstalling.</p>
+      </div>
+
+      <div class="card">
+        <div class="row-between">
+          <h3>Live Log Viewer</h3>
+          <button id="btn-refresh-logs" class="btn btn-secondary" type="button">Refresh Logs</button>
+        </div>
+        <pre id="log-output" class="log-box">Waiting for logs...</pre>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
