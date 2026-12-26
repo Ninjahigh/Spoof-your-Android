@@ -134,8 +134,9 @@ private:
 
     bool parse_string(std::string &out, std::string &err) {
         if (!consume('"')) {
-            err = "Expected '"' at offset " + std::to_string(pos_);
-            return false;
+            err = "Expected \" at offset " + std::to_string(pos_);
+
+
         }
         out.clear();
         while (pos_ < src_.size()) {
