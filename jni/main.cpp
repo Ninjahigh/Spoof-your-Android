@@ -134,17 +134,7 @@ void companion_handler(int client_fd) {
         if (!read_all(client_fd, msg.data(), len)) {
             return;
         }
-        size_t max_bytes = personaz::kDefaultMaxLogBytes;
-        std::string json_text;
-        if (read_file_text(personaz::kPrimaryConfigPath, json_text) ||
-            read_file_text(personaz::kFallbackConfigPath, json_text)) {
-            personaz::ModuleConfig cfg;
-            std::string err;
-            if (personaz::parse_config_json(json_text, cfg, err)) {
-                max_bytes = cfg.log_max_bytes;
-            }
-        }
-        append_log_line(msg, max_bytes);
+        append_log_line(msg, personaz::kDefaultMaxLogBytes);
     }
 }
 
