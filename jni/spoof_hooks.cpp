@@ -217,10 +217,14 @@ int get_host_sdk_level() {
 void install_property_hooks(zygisk::Api *api, const ResolvedSpoof &spoof) {
     if (!api || !spoof.spoof_props || spoof.props.empty()) return;
 
-    {
-        std::lock_guard<std::mutex> lock(g_hook_mu);
-        g_spoof_props = spoof.props;
-    }
+            {
+            std::lock_guard<std::mutex> lock(g_hook_mu);
+            g_spoof_props.clear();
+            for (const auto& [k, v] : spoof.props) {
+                g_spoof_props.emplace(k, v);
+            }
+        }
+
 
     FILE *fp = std::fopen("/proc/self/maps", "r");
     if (!fp) {
