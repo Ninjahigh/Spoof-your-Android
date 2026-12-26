@@ -90,7 +90,7 @@
       "custom_overrides": {}
     },
     "com.miHoYo.GenshinImpact": {
-      "enabled": true,
+      "enabled": false,
       "profile_id": "flagship_gaming",
       "spoof_build": true,
       "spoof_props": true,
