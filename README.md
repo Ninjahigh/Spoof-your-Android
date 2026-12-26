@@ -65,3 +65,12 @@ Then copy `libs/arm64-v8a/libpersonaz.so` to `zygisk/arm64-v8a.so` and `libs/arm
 
 - Spoofing device model strings can violate game Terms of Service and trigger anti-cheat bans. Use at your own risk on test or non-competitive accounts.
 - Build and property spoofing only unlocks client-side whitelisted UI toggles (such as high-FPS presets). It does not add physical GPU, RAM, or thermal headroom.
+- 
+## Proof
+- Here quick screen shot pic to prove the module is working.
+
+<img width="240" alt="8252" src="https://github.com/user-attachments/assets/5509573f-2756-413d-87a6-b6f307f262b4" />
+<img width="240" alt="8253" src="https://github.com/user-attachments/assets/879495b9-aff8-41dd-84e8-5bc887ec8a6e" />
+<img width="240" alt="8254" src="https://github.com/user-attachments/assets/1475a8e0-9dbc-4ad6-ace1-0b59fc1af02b" />
+- If incounter any buges or error just report it.
+- Want any changes in the module request your suggestions I will try my best to import it. 
