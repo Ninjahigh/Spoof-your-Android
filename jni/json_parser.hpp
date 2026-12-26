@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cctype>
+#include <cmath>
 #include <cstdint>
 #include <cstdlib>
 #include <map>
@@ -233,6 +234,10 @@ private:
         out = std::strtod(slice.c_str(), &endp);
         if (!endp || *endp != '\0') {
             err = "Failed to convert number";
+            return false;
+        }
+        if (!std::isfinite(out)) {
+            err = "Number is outside the finite range";
             return false;
         }
         return true;

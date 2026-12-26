@@ -107,6 +107,7 @@ const std::unordered_set<std::string> &allowed_prop_set() {
         "ro.build.version.incremental",
         "ro.build.version.release",
         "ro.build.version.release_or_codename",
+        "ro.build.version.codename",
         "ro.build.version.sdk",
         "ro.build.description",
     };
@@ -403,6 +404,8 @@ ResolvedSpoof resolve_app_spoof(const ModuleConfig &cfg, const std::string &pack
             else if (k == "ro.build.version.security_patch") res.version_fields["SECURITY_PATCH"] = v;
             else if (k == "ro.build.version.release") res.version_fields["RELEASE"] = v;
             else if (k == "ro.build.version.incremental") res.version_fields["INCREMENTAL"] = v;
+            else if (k == "ro.build.version.codename") res.version_fields["CODENAME"] = v;
+            else if (k == "ro.build.version.release_or_codename") res.version_fields["RELEASE_OR_CODENAME"] = v;
             else if (k == "ro.build.version.sdk") res.version_fields["SDK"] = v;
         }
     }
